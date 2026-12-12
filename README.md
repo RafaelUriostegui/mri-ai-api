@@ -8,11 +8,15 @@ Alzheimer's disease (AD) or healthy control (HC).
 ## Requirements
 
 - Python 3.11 (TensorFlow does not support Python 3.14 yet)
+- [Git LFS](https://git-lfs.com/) (the trained model is stored with LFS)
 
 ## Setup
 
 ```powershell
-python -m venv .venv
+git lfs install
+git clone https://github.com/RafaelUriostegui/mri-ai-api.git
+cd mri-ai-api
+py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 ```
@@ -50,15 +54,28 @@ Example response from `/predict`:
 }
 ```
 
+`/predict` returns `400 Bad Request` when the file is empty, is not an image,
+or is not grayscale. The `detail` field explains the problem.
+
 ## Notes
 
 - Images are converted to 128×128 grayscale and normalized to [-1, 1] before inference, matching the training pipeline.
 - Data: [Falah/Alzheimer_MRI](https://huggingface.co/datasets/Falah/Alzheimer_MRI) (Hugging Face).
-- Model trained in a course lab.
+- Model trained in a course lab (AI for Diagnosis of Neurodegenerative Diseases, Tecnológico de Monterrey).
+
+## Limitations
+
+- **Not a clinical tool.** The model reaches 75.3% accuracy on the test set
+  (ROC-AUC 0.83). This is an educational project and must not be used for diagnosis.
+- **Input validation checks format, not content.** The API rejects empty files,
+  non-image files, and color images. However, any grayscale image (e.g., a chest
+  X-ray or a black-and-white photo) passes validation.
+- **The model always returns a prediction.** Softmax distributes 100% of the
+  probability between HC and AD, so the model cannot say "this is not a brain MRI."
+  Out-of-distribution inputs may receive confident but meaningless predictions.
 
 ## Next steps
 
-- Input validation with clear error responses
 - Automated tests (pytest)
 - Docker
 - Public demo

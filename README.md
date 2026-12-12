@@ -29,6 +29,15 @@ python -m uvicorn app.main:app --reload
 
 Interactive docs at `http://127.0.0.1:8000/docs`.
 
+## Tests
+
+```powershell
+python -m pytest
+```
+
+Covers `/health`, a regression check on a known MRI sample, and the three
+invalid-input cases (empty file, non-image, color image).
+
 ## Endpoints
 
 | Method | Route | Description |
@@ -74,8 +83,8 @@ or is not grayscale. The `detail` field explains the problem.
   probability between HC and AD, so the model cannot say "this is not a brain MRI."
   Out-of-distribution inputs may receive confident but meaningless predictions.
 
-## Next steps
+## Possible improvements
 
-- Automated tests (pytest)
-- Docker
+- Docker image
 - Public demo
+- Out-of-distribution detection (reject non-MRI grayscale images)

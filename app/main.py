@@ -1,4 +1,5 @@
-from fastapi import FastAPI, UploadFile
+from fastapi import FastAPI, UploadFile, HTTPException
+from PIL import UnidentifiedImageError
 from app.model import predict
 from app.preprocessing import preprocess_image
 
@@ -11,6 +12,11 @@ def health():
 @app.post("/predict")
 async def predicting(archivo: UploadFile):
     contenido = await archivo.read()
-    x = preprocess_image(contenido)
+    if len(contenido) == 0:
+        raise HTTPException(status_code=400, detail="El archivo está vacío. Envía una imagen PNG o JPG.")
+    try:
+        x = preprocess_image(contenido)
+    except UnidentifiedImageError:
+        raise HTTPException(status_code=400, detail="Archivo en formato incorrecto. Envía una imagen PNG o JPG.")
     resultado = predict(x)
     return resultado

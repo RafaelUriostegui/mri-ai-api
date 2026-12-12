@@ -18,5 +18,8 @@ async def predicting(archivo: UploadFile):
         x = preprocess_image(contenido)
     except UnidentifiedImageError:
         raise HTTPException(status_code=400, detail="Archivo en formato incorrecto. Envía una imagen PNG o JPG.")
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
     resultado = predict(x)
     return resultado

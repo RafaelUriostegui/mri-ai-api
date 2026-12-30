@@ -57,3 +57,8 @@ def test_predict_imagen_a_color():
     response = subir("azul.png", buffer.getvalue(), "image/png")
     assert response.status_code == 400
     assert "detail" in response.json()
+
+def test_root_redirige_a_docs():
+    response = client.get("/", follow_redirects=False)
+    assert response.status_code == 307
+    assert response.headers["location"] == "/docs"

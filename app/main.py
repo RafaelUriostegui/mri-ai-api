@@ -2,8 +2,17 @@ from fastapi import FastAPI, UploadFile, HTTPException
 from PIL import UnidentifiedImageError
 from app.model import predict
 from app.preprocessing import preprocess_image
+from fastapi.responses import RedirectResponse
 
-app = FastAPI()
+app = FastAPI(
+    title="MRI AI API",
+    description="Classifies brain MRI slices as Alzheimer's (AD) or healthy control (HC) Educational project, not a clinical tool.",
+    version="1.0.0",
+)
+
+@app.get("/")
+def root():
+    return RedirectResponse(url="/docs")
 
 @app.get("/health")
 def health():

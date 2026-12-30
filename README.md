@@ -29,6 +29,13 @@ python -m uvicorn app.main:app --reload
 
 Interactive docs at `http://127.0.0.1:8000/docs`.
 
+## Run with Docker
+
+```powershell
+docker build -t mri-ai-api .
+docker run -p 8000:8000 mri-ai-api
+```
+
 ## Tests
 
 ```powershell
